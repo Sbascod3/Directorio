@@ -1,15 +1,40 @@
 import tkinter as tk
 from tkinter import messagebox
+from directotio import inicializar_csv, guardar_persona
 
 ventana = None
 entrada_nombre = None
 entrada_numero = None
 etiqueta_estado = None
 
+
+def limpiar_campos():
+    entrada_nombre.delete(0, tk.END)
+    entrada_numero.delete(0, tk.END)
+    etiqueta_estado.config(text="")
+    entrada_nombre.focus()    
+
+def agregar_persona():
+    print("Entra a la funcion agregar persona")
+    nombre = entrada_nombre.get()
+    numero = entrada_numero.get()
+    print(nombre, numero)
+
+    if not nombre or not numero:
+        messagebox.showwarning("Espacios vacios")
+
+    if guardar_persona(nombre, numero)
+        etiqueta_estado.config(text = f"Agregado:, {nombre}")
+        entrada_nombre.delete(0, tk.END)
+        entrada_numero.delete(0, tk.END)
+        ventana.after(5000, lambda: etiqueta_estado.config (text=""))
+    else:
+        messagebox.showerror("Error de guardado")
+
 def construir_interfaz():
     global ventana, entrada_nombre, entrada_numero, etiqueta_estado
     ventana = tk.Tk()
-    ventana.title("directorio")
+    ventana.title("Directorio")
 
     etiqueta_estado = tk.Label(ventana, text="")
     etiqueta_estado.pack()
@@ -24,14 +49,17 @@ def construir_interfaz():
     entrada_numero = tk.Entry(ventana)
     entrada_numero.pack()
 
-    boton_agregar = tk.Button(ventana, text = "Agregar persona")
+    boton_agregar = tk.Button(ventana, text = "Agregar persona", command = agregar_persona)
     boton_agregar.pack()
     
-    boton_limpiar = tk.Button(ventana, text = "Limpiar campos")
+    boton_limpiar = tk.Button(ventana, text = "Limpiar campos", command = limpiar_campos)
     boton_limpiar.pack()
 
 
+
+
 def main():
+    inicializar_csv()
     construir_interfaz()
     ventana.mainloop()
 
